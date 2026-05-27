@@ -72,11 +72,10 @@ export function LoginPage() {
             <button
               type="submit"
               disabled={loading || phone.length < 10}
-              className={`w-full py-3 rounded-lg font-semibold transition-all ${
-                isDarkMode
+              className={`w-full py-3 rounded-lg font-semibold transition-all ${isDarkMode
                   ? 'bg-silver-500 hover:bg-silver-400 text-dark-900'
                   : 'bg-dark-900 hover:bg-dark-800 text-white-100'
-              } disabled:opacity-50`}
+                } disabled:opacity-50`}
             >
               {loading ? t('common.loading', language) : t('auth.requestOTP', language)}
             </button>
@@ -98,11 +97,10 @@ export function LoginPage() {
             <button
               type="submit"
               disabled={loading || otp.length < 6}
-              className={`w-full py-3 rounded-lg font-semibold transition-all ${
-                isDarkMode
+              className={`w-full py-3 rounded-lg font-semibold transition-all ${isDarkMode
                   ? 'bg-silver-500 hover:bg-silver-400 text-dark-900'
                   : 'bg-dark-900 hover:bg-dark-800 text-white-100'
-              } disabled:opacity-50`}
+                } disabled:opacity-50`}
             >
               {loading ? t('common.loading', language) : t('auth.verify', language)}
             </button>

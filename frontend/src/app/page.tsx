@@ -3,12 +3,18 @@
 import { BiometricSphere } from '@/components/3D/BiometricSphere';
 import { LoginPage } from '@/components/Auth/LoginPage';
 import { useAuthStore } from '@/store/authStore';
+import { useHydration } from '@/hooks/useHydration';
 import { FiArrowRight, FiShield, FiSmartphone, FiZap } from 'react-icons/fi';
 import { useRouter } from 'next/navigation';
 
 export default function HomePage() {
   const { user, isDarkMode } = useAuthStore();
+  const isHydrated = useHydration();
   const router = useRouter();
+
+  if (!isHydrated) {
+    return <div className="bg-dark-900" />;
+  }
 
   if (user) {
     router.push('/dashboard');

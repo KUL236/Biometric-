@@ -4,22 +4,24 @@ import { Layout } from '@/components/Layout/Layout';
 import { FaceVerificationComponent } from '@/components/Biometric/FaceVerification';
 import { ScholarshipApplicationComponent } from '@/components/Scholarship/ApplicationComponent';
 import { useAuthStore } from '@/store/authStore';
+import { useHydration } from '@/hooks/useHydration';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { FiHome, FiShield, FiAward, FiUser } from 'react-icons/fi';
 
 export default function DashboardPage() {
   const { user, isDarkMode } = useAuthStore();
+  const isHydrated = useHydration();
   const router = useRouter();
   const [tab, setTab] = useState('home');
 
   useEffect(() => {
-    if (!user) {
+    if (isHydrated && !user) {
       router.push('/login');
     }
-  }, [user, router]);
+  }, [user, router, isHydrated]);
 
-  if (!user) {
+  if (!isHydrated || !user) {
     return null;
   }
 

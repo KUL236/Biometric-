@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { persist, PersistStorage } from 'zustand/middleware';
 
 interface User {
   userId: string;
@@ -21,43 +22,32 @@ interface AuthState {
   logout: () => void;
 }
 
-export const useAuthStore = create<AuthState>((set) => ({
-  user: null,
-  token: typeof window !== 'undefined' ? localStorage.getItem('token') : null,
-  isDarkMode: typeof window !== 'undefined' ? localStorage.getItem('darkMode') === 'true' : true,
-  language: typeof window !== 'undefined' ? (localStorage.getItem('language') as 'en' | 'hi') || 'en' : 'en',
-  
-  setUser: (user) => set({ user }),
-  setToken: (token) => {
-    if (typeof window !== 'undefined') {
-      if (token) localStorage.setItem('token', token);
-      else localStorage.removeItem('token');
+export const useAuthStore = create<AuthState>()(
+  persist(
+    (set) => ({
+      user: null,
+      token: null,
+      isDarkMode: true,
+      language: 'en',
+      
+      setUser: (user) => set({ user }),
+      setToken: (token) => {
+        set({ token });
+      },
+      
+      toggleDarkMode: () => set((state) => ({
+        isDarkMode: !state.isDarkMode,
+      })),
+      
+      setLanguage: (lang) => set({ language: lang }),
+      
+      logout: () => set({ user: null, token: null }),
+    }),
+    {
+      name: 'auth-storage',
     }
-    set({ token });
-  },
-  
-  toggleDarkMode: () => set((state) => {
-    const newDarkMode = !state.isDarkMode;
-    if (typeof window !== 'undefined') {
-      localStorage.setItem('darkMode', String(newDarkMode));
-    }
-    return { isDarkMode: newDarkMode };
-  }),
-  
-  setLanguage: (lang) => {
-    if (typeof window !== 'undefined') {
-      localStorage.setItem('language', lang);
-    }
-    set({ language: lang });
-  },
-  
-  logout: () => {
-    if (typeof window !== 'undefined') {
-      localStorage.removeItem('token');
-    }
-    set({ user: null, token: null });
-  },
-}));
+  )
+);
 
 interface Scholarship {
   id: string;
